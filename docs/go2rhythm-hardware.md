@@ -103,6 +103,11 @@ kp 30, kd 2, EMA on).
 4. Pull the logs:
    `python3 scripts/deploy_go2_remote.py --host unitree@192.168.123.18 --pull_logs`.
 
+Wireless runs work the same way. Add `--install` to the step 2 command, unplug,
+start with **L1 + R1** and stop with **L2 + R2**. To switch to B′+adv, stop with
+L2 + R2 and `--install` `logs/policies/stance_v6_Bprime`. Over the cable,
+`tmux attach -t go2_deploy` shows the startup line with the class name.
+
 Note each run's start and end time to match the CSVs with the video.
 `control.csv` records the commanded phase and amplitude at every tick. Nominal
 beats fall at the first custom-control tick + 2 s + n / 0.96665 s. For B′+adv

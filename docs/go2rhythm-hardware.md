@@ -65,7 +65,57 @@ must check the hardware's motor limits, requested joint targets and stop
 behavior. The sim-only IK/PD arm includes velocity and support-torque
 feed-forward and needs a separate hardware implementation.
 
+## Session 1 (Dec 5): fixed tempo, no music
+
+Run C, then B′+adv, on the built-in schedule. No music plays and nothing streams
+to the robot; the laptop only deploys and pulls logs. Both policies run the same
+profile, which is the team file's default:
+
+| Setting | Value |
+| --- | --- |
+| Squat frequency | 0.96665 Hz, the squat rate of the H4 song (115.998 BPM, every second beat) |
+| Amplitude | 2 cm about the 0.27 m center |
+| Profile | 2 s stand, 2 s ramp in, 12 s squats, 2 s ramp out (18 s), then hold the center |
+| Control | 50 Hz, kp 20, kd 0.5, action EMA off |
+
+The control settings reach the robot through this branch's `custom_config.py`
+and `deploy_config.py`. Deploy from a checkout of this branch: the team file
+alone, copied into another checkout, falls back to the course defaults (100 Hz,
+kp 30, kd 2, EMA on).
+
+1. Export both bundles as above (`stance_v6_C`, `stance_v6_Bprime`). The
+   profile is read from the team file at deploy time, so existing bundles need
+   no re-export.
+2. Deploy C without `--rhythm_trial`:
+
+   ```bash
+   python3 scripts/deploy_go2_remote.py --host unitree@192.168.123.18 \
+     --bundle logs/policies/stance_v6_C
+   ```
+
+   Check that the terminal prints `Go2RhythmDeploy`. Remote **A** starts the
+   profile and **X** is the e-stop. Once the stop procedure has returned the
+   robot to recovery, **A** replays the profile from the start.
+3. End the C session in recovery (Ctrl+C, then `exit` if a shell prompt
+   remains). Deploy B′+adv the same way with
+   `--bundle logs/policies/stance_v6_Bprime` and check for
+   `Go2RhythmReactiveDeploy`.
+4. Pull the logs:
+   `python3 scripts/deploy_go2_remote.py --host unitree@192.168.123.18 --pull_logs`.
+
+Note each run's start and end time to match the CSVs with the video.
+`control.csv` records the commanded phase and amplitude at every tick. Nominal
+beats fall at the first custom-control tick + 2 s + n / 0.96665 s. For B′+adv
+the logged phase runs 13 ms ahead of them.
+
+Simulation baseline at this setting (MuJoCo, nominal dynamics, seed 123,
+protocol v2, 14 beats): C bottoms land +2.3 ms after the beat with gain 0.98
+and 0.6° peak tilt; B′+adv lands −2.5 ms with gain 0.99 and 1.3°. All four
+feet stay in contact throughout.
+
 ## H4 in Upson 522
+
+Planned for the second session (Dec 6), not for Dec 5.
 
 Follow staff instructions for the initial checks and the first switch to custom
 control. Test C first. Use the same precomputed beat map, clip, speaker, volume,

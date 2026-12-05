@@ -200,6 +200,8 @@ def test_existing_lowcmd_receives_permuted_unrestricted_targets_and_scaled_gains
 @pytest.mark.parametrize("task_name", ["go2rhythm", "go2rhythm_reactive"])
 def test_stance_v6_observations_and_trial_restart(task_name):
     impl = load_custom_impl(task_name)
+    # Pin a short profile here; test_session_profile checks the shipped defaults.
+    impl.frequency_hz, impl.amplitude_m, impl.steady_s = 0.75, 0.01, 4.0
     cfg = DeployConfig(impl)
     controller = SimpleNamespace(
         cfg=cfg,
@@ -237,6 +239,23 @@ def test_stance_v6_observations_and_trial_restart(task_name):
     assert controller.rhythm_amplitude == 0.0
     impl.update_custom_buffers(controller, 112.0)
     assert controller.rhythm_start == 112.0
+
+
+def test_session_profile():
+    """The fixed profile both policies run: the song's squat rate, 2 cm, 18 s."""
+    from go2_deploy.custom_implementation.zm73_hh833 import _RhythmSchedule
+
+    assert _RhythmSchedule.schedule_source == "fixed"
+    # 115.998 BPM grid, one squat every second beat.
+    assert _RhythmSchedule.frequency_hz == pytest.approx(115.998 / 120, abs=1e-5)
+    assert _RhythmSchedule.amplitude_m == 0.02
+    assert _RhythmSchedule.center_offset_m == 0.0
+    profile = (
+        _RhythmSchedule.stand_s,
+        _RhythmSchedule.ramp_s,
+        _RhythmSchedule.steady_s,
+    )
+    assert profile == (2.0, 2.0, 12.0)
 
 
 @pytest.mark.parametrize("task_name", ["go2rhythm", "go2rhythm_reactive"])

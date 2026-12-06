@@ -2,7 +2,8 @@
 
 The default schedule is a fixed-tempo profile at the squat rate of the song
 used in the music demos (Jay Chou, "Fa Ru Xue": 116 BPM, one squat every
-second beat, 0.96665 Hz), 2 cm amplitude, 18 s in total. No music plays and
+second beat, 0.96665 Hz), 6 cm amplitude and a full-song steady interval.
+No music plays and
 no network input is needed. With GO2_RHYTHM_TRIAL set, the squats instead
 follow a conductor over UDP (go2_deploy/utility/phase_stream.py), such as the
 laptop that plays a song with scripts/go2rhythm/stream_song.py.
@@ -32,15 +33,15 @@ class _RhythmSchedule:
         dof_vel = 4 * [2.0, 2.0, 4.0]
         dof_pos_target = 4 * [0.2, 0.3, 0.3]
 
-    # Fixed profile: stand 2 s, ramp in 2 s, squat 12 s, ramp out 2 s, then hold
-    # the center. Re-entering custom control (stop procedure, then remote A)
+    # Stand 2 s, ramp in 2 s, squat for the song duration, ramp out 2 s, then
+    # hold center. Re-entering custom control (stop procedure, then remote A)
     # replays it from the start.
     frequency_hz = 0.96665  # the song's 115.998 BPM grid, every second beat
-    amplitude_m = 0.02
+    amplitude_m = 0.06
     center_offset_m = 0.0  # relative to 0.27 m
     stand_s = 2.0
     ramp_s = 2.0
-    steady_s = 12.0
+    steady_s = 299.259  # 13,197,312 decoded audio frames at 44,100 Hz
     advance_s = 0.0
 
     # Squat command source. "fixed" plays the profile above. "stream" follows

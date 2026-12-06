@@ -242,20 +242,20 @@ def test_stance_v6_observations_and_trial_restart(task_name):
 
 
 def test_session_profile():
-    """The fixed profile both policies run: the song's squat rate, 2 cm, 18 s."""
+    """Both policies use the 6 cm, full-song fixed profile."""
     from go2_deploy.custom_implementation.zm73_hh833 import _RhythmSchedule
 
     assert _RhythmSchedule.schedule_source == "fixed"
     # 115.998 BPM grid, one squat every second beat.
     assert _RhythmSchedule.frequency_hz == pytest.approx(115.998 / 120, abs=1e-5)
-    assert _RhythmSchedule.amplitude_m == 0.02
+    assert _RhythmSchedule.amplitude_m == 0.06
     assert _RhythmSchedule.center_offset_m == 0.0
     profile = (
         _RhythmSchedule.stand_s,
         _RhythmSchedule.ramp_s,
         _RhythmSchedule.steady_s,
     )
-    assert profile == (2.0, 2.0, 12.0)
+    assert profile == (2.0, 2.0, 299.259)
 
 
 @pytest.mark.parametrize("task_name", ["go2rhythm", "go2rhythm_reactive"])

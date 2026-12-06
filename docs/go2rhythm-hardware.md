@@ -65,11 +65,29 @@ must check the hardware's motor limits, requested joint targets and stop
 behavior. The sim-only IK/PD arm includes velocity and support-torque
 feed-forward and needs a separate hardware implementation.
 
+## Full-song fixed-tempo profile
+
+The current default commands **6 cm** amplitude about a **0.27 m** center
+at **0.96665 Hz**. The 13 ms advance belongs to B′+adv. There are 2 s standing,
+2 s ramping in, **299.259 s at full amplitude**, and 2 s ramping out, for a
+305.259 s nominal profile before the controller holds center. The steady
+duration is the nearest millisecond to the decoded length of the supplied
+44.1 kHz recording of 发如雪 (13,197,312 sample frames).
+
+Launch the bundled actor without `--rhythm_trial` to select this profile.
+The built-in phase clock drives the robot. The MuJoCo expectation video uses
+the same fixed profile and aligns a copy of the original audio to its nominal
+beat grid. The deployed actor still runs at 50 Hz with kp/kd 20/0.5 and EMA off.
+The UDP mode retains its separate 3 cm receiver cap. The 6 cm full-song
+profile is a simulation expectation pending hardware validation.
+
 ## Session 1 (Dec 5): fixed tempo, no music
+
+This record describes the historical `79c4343` checkout.
 
 Run C, then B′+adv, on the built-in schedule. No music plays and nothing streams
 to the robot; the laptop only deploys and pulls logs. Both policies run the same
-profile, which is the team file's default:
+short profile:
 
 | Setting | Value |
 | --- | --- |

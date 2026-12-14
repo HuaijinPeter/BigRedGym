@@ -11,7 +11,7 @@ amplitude. B′+adv and C had mean bottom delays of 30.5 and 18.3 ms and height
 gains of 0.46 and 0.65, respectively. Both sessions ended in recovery before
 the full profile finished. See the
 [run manifest and offline analysis](results/go2rhythm/hardware-2026-12-07/)
-and the [editable report](assignment-7-report.md).
+and the [hardware log archives](https://github.com/HuaijinPeter/BigRedGym/releases/tag/mae5110-assignment-7).
 
 ## Per-foot GRF follow-up
 

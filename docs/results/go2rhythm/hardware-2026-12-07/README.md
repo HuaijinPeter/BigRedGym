@@ -9,7 +9,6 @@ The archive names use the deployment logger's timestamps. Each archive contains 
 
 The Git commits identify the deployment code. The exported actor SHA-256 values and training run labels are in the run metadata. The training checkpoint files for these specific exports were unavailable for verification.
 
-- [Assignment 7 report (PDF)](https://github.com/HuaijinPeter/BigRedGym/releases/download/mae5110-assignment-7/assignment-7-report.pdf) · [editable Markdown](../../../assignment-7-report.md)
 - [Per-cycle timing and gain](hardware_cycles.csv) · [aggregate run metrics](hardware_summary.json) · [height trace](hardware_tracking.png)
 
 ## Reproduce the offline analysis

@@ -1,5 +1,7 @@
-# Go2Rhythm simulation results
+# Go2Rhythm results
 
+- [Assignment 7 report (PDF)](https://github.com/HuaijinPeter/BigRedGym/releases/download/mae5110-assignment-7/assignment-7-report.pdf) and [editable Markdown](../../assignment-7-report.md)
+- [December 7 hardware logs, analysis, and run manifest](hardware-2026-12-07/)
 - [Proposal v13 analysis](proposal-v13/summary.md) and its [summary tables](proposal-v13/)
 - [Per-foot GRF follow-up](grf-followup/summary.md)
 - [Music following with the v6 policies](music-v6/summary.md), including the hardware command path in simulation

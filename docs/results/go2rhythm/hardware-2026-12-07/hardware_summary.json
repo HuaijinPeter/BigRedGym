@@ -1,0 +1,68 @@
+[
+  {
+    "policy": "Bprime+adv",
+    "custom_s": 80.10001158300008,
+    "steady_s": 76.09999106500004,
+    "freq_hz": 0.96665,
+    "command_amplitude_m": 0.06,
+    "control_rows": 4006,
+    "lowstate_rows": 40133,
+    "sport_rows": 10,
+    "cycles": 72,
+    "lag_ms": 30.45839473167828,
+    "sd_ms": 2.2877733933344624,
+    "gain": 0.4631848178053969,
+    "peak_steady_tilt_deg": 4.936719710883765,
+    "peak_custom_tilt_deg": 5.443781927749552,
+    "max_custom_motor_temp_c": 43.0,
+    "steady_four_positive_pct": 100.0,
+    "steady_force_min": [
+      20.0,
+      20.0,
+      26.0,
+      16.0
+    ],
+    "sensitivity_ms": [
+      30.6644113724938,
+      30.61421318857861
+    ],
+    "control_step_ms": [
+      19.230291440053406,
+      20.00021399999241,
+      20.775277440025093
+    ]
+  },
+  {
+    "policy": "C",
+    "custom_s": 56.460016322,
+    "steady_s": 52.45946068400008,
+    "freq_hz": 0.96665,
+    "command_amplitude_m": 0.06,
+    "control_rows": 2824,
+    "lowstate_rows": 28323,
+    "sport_rows": 8,
+    "cycles": 50,
+    "lag_ms": 18.301513742499083,
+    "sd_ms": 2.3987550981530865,
+    "gain": 0.6491614630529352,
+    "peak_steady_tilt_deg": 4.991183145499259,
+    "peak_custom_tilt_deg": 4.991183145499259,
+    "max_custom_motor_temp_c": 47.0,
+    "steady_four_positive_pct": 100.0,
+    "steady_force_min": [
+      19.0,
+      30.0,
+      27.0,
+      19.0
+    ],
+    "sensitivity_ms": [
+      17.5899069020943,
+      18.981212386684092
+    ],
+    "control_step_ms": [
+      19.26735658004418,
+      19.99968799987073,
+      20.71514073993967
+    ]
+  }
+]

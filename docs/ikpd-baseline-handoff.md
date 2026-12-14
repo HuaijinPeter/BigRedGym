@@ -4,6 +4,15 @@ The [results index](results/go2rhythm/README.md) links to the shared tables,
 plots, reports, rollout archives and comparison videos. Use its archive steps
 for each new experiment handoff.
 
+## Assignment 7 hardware results
+
+Both December 7 runs used the 0.96665 Hz onboard clock with 6 cm commanded
+amplitude. B′+adv and C had mean bottom delays of 30.5 and 18.3 ms and height
+gains of 0.46 and 0.65, respectively. Both sessions ended in recovery before
+the full profile finished. See the
+[run manifest and offline analysis](results/go2rhythm/hardware-2026-12-07/)
+and the [editable report](assignment-7-report.md).
+
 ## Per-foot GRF follow-up
 
 At 0.875 Hz and 4 cm, the frozen Go2Height controller's left hind foot was

@@ -13,6 +13,16 @@ the full profile finished. See the
 [run manifest and offline analysis](results/go2rhythm/hardware-2026-12-07/)
 and the [hardware log archives](https://github.com/HuaijinPeter/BigRedGym/releases/tag/mae5110-assignment-7).
 
+## December 5 profile friction replay
+
+At 2 cm and 0.96665 Hz, C and B′+adv completed the short first-session
+profile at μ=0.5, μ=1, μ=2, and μ=10 with elliptic NoSlip settings. With
+NoSlip, steady contact slip RMS dropped to 1.41 and 1.72 mm/s. With μ=10
+and the original pyramidal cone, both simulations terminated during
+standing at 0.22 s, before squat ramp-in. See the
+[matched replay summary](results/go2rhythm/dec5-2cm-friction/) and its
+[trace archive](https://github.com/HuaijinPeter/BigRedGym/releases/tag/go2rhythm-dec5-2cm-friction).
+
 ## Per-foot GRF follow-up
 
 At 0.875 Hz and 4 cm, the frozen Go2Height controller's left hind foot was

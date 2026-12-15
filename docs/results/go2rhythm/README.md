@@ -1,6 +1,7 @@
 # Go2Rhythm results
 
 - [December 7 hardware logs, analysis, and run manifest](hardware-2026-12-07/)
+- [December 5 profile replay at 2 cm across friction settings](dec5-2cm-friction/)
 - [Proposal v13 analysis](proposal-v13/summary.md) and its [summary tables](proposal-v13/)
 - [Per-foot GRF follow-up](grf-followup/summary.md)
 - [Music following with the v6 policies](music-v6/summary.md), including the hardware command path in simulation
